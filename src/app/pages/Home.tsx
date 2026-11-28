@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { OpticsHeroCanvas } from '@/app/components/OpticsHeroCanvas';
 import profileImg from '@/assets/hero.png';
+import researchSwarmPreview from '@/assets/researchswarm-preview.svg';
 
 export const Home = () => {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -111,6 +112,32 @@ export const Home = () => {
               {['Nonlinear optics','Quantum optics','Integrated photonics','Ultrafast optics','Scientific art'].map((x) => <span key={x} className="dynamic-chip text-xs font-semibold px-3 py-1.5 rounded-full">{x}</span>)}
             </div>
           </div>
+        </div>
+      </section>
+
+
+      <section id="independent-projects" className="py-20 bg-white border-t border-slate-200 scroll-mt-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="accent-text text-xs font-extrabold uppercase tracking-[.16em] mb-3">Independent projects</div>
+          <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 mb-8">Beyond the lab.</h2>
+          <article className="dynamic-card rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm grid md:grid-cols-[1.15fr_1fr] items-center">
+            <a href="https://demibanerjee.github.io/researchswarm/" target="_blank" rel="noopener noreferrer" aria-label="Explore the ResearchSwarm website" className="block bg-slate-50 p-4 md:p-6">
+              <img src={researchSwarmPreview} alt="Illustrated ResearchSwarm website preview with spectral optical wavefields and research search interface" loading="lazy" className="w-full rounded-xl border border-slate-200 shadow-sm transition-transform duration-300 hover:scale-[1.02]" />
+            </a>
+            <div className="p-6 md:p-9">
+              <div className="flex flex-wrap gap-2 mb-4">
+                <span className="dynamic-chip text-xs font-semibold px-3 py-1 rounded-full">Founder & developer</span>
+                <span className="text-xs font-medium text-slate-500 px-2 py-1">Open source · 2026–present</span>
+              </div>
+              <h3 className="text-3xl font-black tracking-tight text-slate-900 mb-3">ResearchSwarm</h3>
+              <p className="text-slate-600 leading-relaxed mb-4">A nature-inspired discovery platform for research opportunities in optics, photonics and quantum science. Adaptive scout and forager agents explore academic sources and publicly indexed social media announcements to help surface opportunities that traditional job boards miss.</p>
+              <p className="text-sm text-slate-500 mb-6">Live prototype · Candidate discovery demonstrated; vacancy verification and automated publication in development.</p>
+              <div className="flex flex-wrap items-center gap-4">
+                <a href="https://demibanerjee.github.io/researchswarm/" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-full text-white font-semibold text-sm dynamic-primary">Visit project ↗</a>
+                <a href="https://github.com/demibanerjee/researchswarm" target="_blank" rel="noopener noreferrer" className="accent-text text-sm font-semibold">Source code ↗</a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
