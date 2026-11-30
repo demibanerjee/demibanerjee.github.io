@@ -139,26 +139,26 @@ export const Home = () => {
             </div>
           </article>
           <article className="dynamic-card mt-6 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm grid md:grid-cols-[1.15fr_1fr] items-center">
-            <a href="https://demibanerjee.github.io/optics-atlas/" target="_blank" rel="noopener noreferrer" aria-label="Explore Optics Atlas" className="block bg-stone-50 p-4 md:p-6">
-              <svg viewBox="0 0 560 310" role="img" aria-label="Optics Atlas illustrated preview with beige optical wavefronts and a lens" className="w-full rounded-xl border border-stone-200 bg-white">
-                <text x="25" y="35" fontSize="15" fill="#514d45" fontFamily="Roboto, Arial, sans-serif">optics atlas.</text>
-                <path d="M25 48H535" stroke="#e3ded5" />
-                {Array.from({length: 11}, (_, j) => <path key={j} d={'M '+Array.from({length:81},(_,i)=> (25+i*6.35)+','+(126+(j-5)*6+Math.sin(i/8+j*.13)*18*Math.sin(i*Math.PI/80))).join(' L ')} stroke={j%3===0?'#ad9879':'#c8c4bc'} fill="none" strokeWidth="1" />)}
-                <ellipse cx="280" cy="126" rx="15" ry="65" fill="none" stroke="#a49b8c" />
-                <ellipse cx="280" cy="126" rx="5" ry="65" fill="none" stroke="#cbc5ba" />
-                <path d="M25 126H535" stroke="#a49b8c" strokeDasharray="3 6" />
-                <text x="25" y="221" fontSize="24" fill="#393631" fontFamily="Roboto, Arial, sans-serif">Where light meets discovery.</text>
-                <rect x="25" y="237" width="510" height="25" rx="4" fill="#faf9f6" stroke="#e3ded5" />
-                <text x="36" y="254" fontSize="11" fill="#82796c">Search conferences, cities, topics…</text>
-                <path d="M25 280H535M25 295H535" stroke="#e3ded5" />
+            <a href="https://demibanerjee.github.io/optics-atlas/" target="_blank" rel="noopener noreferrer" aria-label="Explore Optics Atlas" className="block bg-[#0c0c0d] p-4 md:p-6">
+              <svg viewBox="0 0 560 310" role="img" aria-label="Optics Atlas illustrated preview with gold optical wavefronts and a lens on black" className="w-full rounded-xl border border-[#665331] bg-[#0c0c0d]">
+                <text x="25" y="35" fontSize="15" fill="#e6c77e" fontFamily="Roboto, Arial, sans-serif">optics atlas.</text>
+                <path d="M25 48H535" stroke="#423720" />
+                {Array.from({length: 11}, (_, j) => <path key={j} d={'M '+Array.from({length:81},(_,i)=> (25+i*6.35)+','+(126+(j-5)*6+Math.sin(i/8+j*.13)*18*Math.sin(i*Math.PI/80))).join(' L ')} stroke={j%3===0?'#d6b66d':'#90794e'} fill="none" strokeWidth="1" />)}
+                <ellipse cx="280" cy="126" rx="15" ry="65" fill="none" stroke="#d6b66d" />
+                <ellipse cx="280" cy="126" rx="5" ry="65" fill="none" stroke="#ab9059" />
+                <path d="M25 126H535" stroke="#d6b66d" strokeDasharray="3 6" />
+                <text x="25" y="221" fontSize="24" fill="#e6c77e" fontFamily="Roboto, Arial, sans-serif">Where light meets discovery.</text>
+                <rect x="25" y="237" width="510" height="25" rx="4" fill="#171613" stroke="#423720" />
+                <text x="36" y="254" fontSize="11" fill="#d2b575">Search conferences, cities, topics…</text>
+                <path d="M25 280H535M25 295H535" stroke="#423720" />
               </svg>
             </a>
             <div className="p-6 md:p-9">
-              <div className="flex flex-wrap gap-2 mb-4"><span className="dynamic-chip text-xs font-semibold px-3 py-1 rounded-full">Personal project</span><span className="text-xs font-medium text-slate-500 px-2 py-1">Open source · 2026</span></div>
+              <div className="flex flex-wrap gap-2 mb-4"><span className="bg-[#efe4cc] text-[#695020] text-xs font-semibold px-3 py-1 rounded-full">Personal project</span><span className="text-xs font-medium text-slate-500 px-2 py-1">Open source · 2026</span></div>
               <h3 className="text-3xl font-black tracking-tight text-slate-900 mb-3">Optics Atlas</h3>
               <p className="text-slate-600 leading-relaxed mb-4">A searchable directory of US optics, photonics, laser and quantum science conferences, bringing event dates, submission deadlines and organizer links into one place.</p>
               <p className="text-sm text-slate-500 mb-6">Initial curated 2027 directory · Animated optical line drawings · In development.</p>
-              <div className="flex flex-wrap items-center gap-4"><a href="https://demibanerjee.github.io/optics-atlas/" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-full text-white font-semibold text-sm dynamic-primary">Visit project ↗</a><a href="https://github.com/demibanerjee/optics-atlas" target="_blank" rel="noopener noreferrer" className="accent-text text-sm font-semibold">Source code ↗</a></div>
+              <div className="flex flex-wrap items-center gap-4"><a href="https://demibanerjee.github.io/optics-atlas/" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 rounded-full bg-[#171613] text-[#e6c77e] font-semibold text-sm">Visit project ↗</a><a href="https://github.com/demibanerjee/optics-atlas" target="_blank" rel="noopener noreferrer" className="text-[#795d29] text-sm font-semibold">Source code ↗</a></div>
             </div>
           </article>
           <article className="dynamic-card mt-6 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm grid md:grid-cols-[1.15fr_1fr] items-center">
