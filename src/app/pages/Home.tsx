@@ -163,14 +163,18 @@ export const Home = () => {
           </article>
           <article className="dynamic-card mt-6 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm grid md:grid-cols-[1.15fr_1fr] items-center">
             <a href="/simulight/index.html" className="block bg-[#efedf9] p-6" aria-label="Explore SimuLight Lab">
-              <svg viewBox="0 0 560 310" role="img" aria-label="Gold Gaussian beam wavefronts on black" className="w-full rounded-xl">
+              <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-[#fbf9fd]">
+                <img src="/simulight/simulight-hero.webp" alt="Pastel anime researcher and optics simulation laboratory" width={800} height={300} className="w-full h-auto block" onError={(event) => { event.currentTarget.style.display = 'none'; const fallback = event.currentTarget.nextElementSibling as HTMLElement | null; if (fallback) fallback.hidden = false; }} />
+                <div hidden>{/* Original vector fallback */}<svg viewBox="0 0 560 310" role="img" aria-label="Pastel Gaussian beam wavefronts" className="w-full rounded-xl">
                 <text x="25" y="36" fill="#6454b8" fontSize="15" letterSpacing="3">SIMULIGHT / LAB</text>
                 <path d="M25 50H535" stroke="#d5cfee"/>
                 {Array.from({length:13},(_,i)=><path key={i} d={'M25 '+(65+i*10)+' Q150 '+(65+i*10)+' 280 '+(115+i*2)+' Q410 '+(65+i*10)+' 535 '+(65+i*10)} fill="none" stroke="#6454b8" opacity=".6"/>)}
                 <ellipse cx="280" cy="128" rx="10" ry="65" fill="none" stroke="#6454b8"/>
                 <text x="25" y="240" fill="#45358d" fontSize="38">Explore optics.</text>
                 <text x="25" y="268" fill="#565d73" fontSize="13">TUTORIALS · SIMULATIONS · CODE</text>
-              </svg>
+              </svg></div>
+                <div className="px-4 py-3 border-t border-slate-800 text-slate-900"><div className="font-bold text-lg">simulight.</div><div className="text-xs text-slate-600">Tutorials · Simulations · Code</div></div>
+              </div>
             </a>
             <div className="p-6 md:p-9"><div className="flex flex-wrap gap-2 mb-4"><span className="dynamic-chip text-xs font-semibold px-3 py-1 rounded-full">Personal project</span><span className="text-xs text-slate-500">2026–present</span></div>
               <h3 className="text-3xl font-black tracking-tight text-slate-900 mb-3">SimuLight Lab</h3>
