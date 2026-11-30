@@ -162,20 +162,20 @@ export const Home = () => {
             </div>
           </article>
           <article className="dynamic-card mt-6 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm grid md:grid-cols-[1.15fr_1fr] items-center">
-            <a href="/simulight/index.html" className="block bg-[#0b0b0c] p-6" aria-label="Explore SimuLight Lab">
+            <a href="/simulight/index.html" className="block bg-[#efedf9] p-6" aria-label="Explore SimuLight Lab">
               <svg viewBox="0 0 560 310" role="img" aria-label="Gold Gaussian beam wavefronts on black" className="w-full rounded-xl">
-                <text x="25" y="36" fill="#d6b66d" fontSize="15" letterSpacing="3">SIMULIGHT / LAB</text>
-                <path d="M25 50H535" stroke="#453921"/>
-                {Array.from({length:13},(_,i)=><path key={i} d={'M25 '+(65+i*10)+' Q150 '+(65+i*10)+' 280 '+(115+i*2)+' Q410 '+(65+i*10)+' 535 '+(65+i*10)} fill="none" stroke="#d6b66d" opacity=".6"/>)}
-                <ellipse cx="280" cy="128" rx="10" ry="65" fill="none" stroke="#d6b66d"/>
-                <text x="25" y="240" fill="#e5c477" fontSize="38">Light, in code.</text>
-                <text x="25" y="268" fill="#b2aa9b" fontSize="13">INTERACTIVE COMPUTATIONAL OPTICS</text>
+                <text x="25" y="36" fill="#6454b8" fontSize="15" letterSpacing="3">SIMULIGHT / LAB</text>
+                <path d="M25 50H535" stroke="#d5cfee"/>
+                {Array.from({length:13},(_,i)=><path key={i} d={'M25 '+(65+i*10)+' Q150 '+(65+i*10)+' 280 '+(115+i*2)+' Q410 '+(65+i*10)+' 535 '+(65+i*10)} fill="none" stroke="#6454b8" opacity=".6"/>)}
+                <ellipse cx="280" cy="128" rx="10" ry="65" fill="none" stroke="#6454b8"/>
+                <text x="25" y="240" fill="#45358d" fontSize="38">Explore optics.</text>
+                <text x="25" y="268" fill="#565d73" fontSize="13">TUTORIALS · SIMULATIONS · CODE</text>
               </svg>
             </a>
             <div className="p-6 md:p-9"><div className="flex flex-wrap gap-2 mb-4"><span className="dynamic-chip text-xs font-semibold px-3 py-1 rounded-full">Personal project</span><span className="text-xs text-slate-500">2026–present</span></div>
               <h3 className="text-3xl font-black tracking-tight text-slate-900 mb-3">SimuLight Lab</h3>
-              <p className="text-slate-600 leading-relaxed mb-4">An evolving computational optics playground inspired by the SimuLight design challenge. Run interactive simulations, inspect the numerical source code, and explore classical, nonlinear and quantum optics.</p>
-              <p className="text-sm text-slate-500 mb-6">Initial prototype · Four educational models · Browser-based numerical simulation.</p>
+              <p className="text-slate-600 leading-relaxed mb-4">An evolving computational optics playground inspired by the SimuLight design challenge. Learn the theory, run guided experiments, inspect numerical source code, and explore classical, nonlinear and quantum optics.</p>
+              <p className="text-sm text-slate-500 mb-6">Four guided tutorials · Interactive plots · Browser-based numerical simulation.</p>
               <div className="flex flex-wrap items-center gap-4"><a href="/simulight/index.html" className="px-5 py-2.5 rounded-full text-white font-semibold text-sm dynamic-primary">Visit project ↗</a><a href="https://github.com/demibanerjee/demibanerjee.github.io/tree/main/public/simulight" target="_blank" rel="noopener noreferrer" className="accent-text text-sm font-semibold">Source code ↗</a></div>
             </div>
           </article>
