@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { combPaper, cvPdf } from '@/data/featuredResearch';
 import { OpticsHeroCanvas } from '@/app/components/OpticsHeroCanvas';
-import profileImg from '@/assets/hero.png';
+import profileImg from '@/assets/debasmita-hero.webp';
 import researchSwarmPreview from '@/assets/researchswarm-preview.svg';
 
 export const Home = () => {
@@ -54,16 +54,25 @@ export const Home = () => {
 
   return (
     <div className="flex flex-col">
-      <section className="relative h-[90vh] min-h-[620px] flex items-center justify-center overflow-hidden bg-slate-950 text-white">
+      <section aria-labelledby="hero-name" className="relative isolate flex min-h-[min(680px,88svh)] items-center overflow-hidden bg-slate-950 text-white">
         <OpticsHeroCanvas />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,transparent_0%,rgba(5,5,15,.15)_55%,rgba(5,5,15,.68)_100%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/50 to-slate-950/25 pointer-events-none" />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center pointer-events-none">
-          <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center">
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pt-10 pb-36 text-center pointer-events-none sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,.62fr)] md:gap-12 md:pt-16 md:text-left lg:gap-20">
+          <img
+            src={profileImg}
+            alt="Debasmita Banerjee"
+            width="640"
+            height="853"
+            fetchPriority="high"
+            className="mx-auto aspect-[4/5] h-auto w-36 rounded-[1.25rem] border border-white/25 object-cover object-[center_42%] shadow-2xl sm:w-44 md:order-2 md:w-full md:max-w-[17rem] lg:max-w-[19rem]"
+          />
+          <div className="md:order-1">
+          <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center md:justify-start">
             <div aria-hidden="true"
               ref={titleRef}
               onMouseMove={handleMouseMove}
-              className="relative text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-4 bg-clip-text text-transparent select-none pb-2 pointer-events-auto"
+              className="relative mb-3 bg-clip-text text-sm font-extrabold uppercase tracking-[.18em] text-transparent select-none pointer-events-auto sm:text-base"
               style={{
                 '--mouse-x': '-9999px',
                 '--mouse-y': '-9999px',
@@ -79,17 +88,20 @@ export const Home = () => {
                 backgroundClip: 'text',
               } as React.CSSProperties}
             >
-              LIGHT & MATTER<br />INTERACTION
+              LIGHT & MATTER INTERACTION
             </div>
           </motion.div>
 
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Debasmita Banerjee</h1>
-          <p className="mt-2 mb-6 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto">
-            PhD candidate at CREOL, University of Central Florida. I study how nonlinear optics can generate and control quantum correlations in light.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 pointer-events-auto">
-            <Link to="/research" className="px-5 sm:px-7 py-3 rounded-full font-semibold text-white dynamic-primary">Selected Research</Link>
-            <a href={cvPdf} download className="px-5 sm:px-7 py-3 border border-white/50 hover:bg-white/10 rounded-full font-semibold backdrop-blur-sm transition-all">Download CV <span className="text-xs">(PDF)</span></a>
+          <h1 id="hero-name" className="text-4xl font-black leading-none tracking-tight text-white sm:text-5xl lg:text-6xl">Debasmita Banerjee</h1>
+          <div className="mx-auto mt-4 mb-6 max-w-xl space-y-1 text-base leading-relaxed text-slate-100 md:mx-0 lg:text-lg">
+            <p>PhD candidate at CREOL, University of Central Florida.</p>
+            <p>I study how nonlinear optics can generate and control quantum correlations in light.</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
+            <a href="#about" className="pointer-events-auto inline-flex items-center rounded-full px-5 py-3 text-sm font-bold text-white dynamic-primary focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Learn more <span aria-hidden="true" className="ml-2">↓</span></a>
+            <Link to="/research" className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Selected Research</Link>
+            <a href={cvPdf} download className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Download CV <span className="text-xs">(PDF)</span></a>
+          </div>
           </div>
         </div>
       </section>
@@ -118,28 +130,23 @@ export const Home = () => {
         </div>
       </section>
 
-      <section className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[.8fr_1.2fr] gap-14 items-center">
-          <div className="flex justify-center">
-            <div className="relative w-64 h-64 md:w-80 md:h-80">
-              <div className="absolute -inset-4 rounded-full opacity-30 blur-sm" style={{ background: 'conic-gradient(from 10deg,var(--accent),transparent,var(--accent),transparent,var(--accent))' }} />
-              <img src={profileImg} alt="Debasmita Banerjee" className="w-full h-full object-cover rounded-full shadow-2xl relative z-10 border border-slate-200" />
+      <section id="about" aria-labelledby="about-heading" className="scroll-mt-20 border-t border-slate-200 bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="max-w-3xl">
+            <div className="accent-text mb-3 text-xs font-extrabold uppercase tracking-[.16em]">A little about me</div>
+            <h2 id="about-heading" className="mb-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Physicist. Artist. Lifelong learner.</h2>
+            <div className="space-y-4 text-lg leading-relaxed text-slate-600">
+              <p>I go by Demi. Before joining CREOL, I earned my master’s in electrical engineering at the University of Southern California.</p>
+              <p>My PhD takes me between theory and the lab. I model quantum correlations across optical frequency combs and use femtosecond pulses to measure how materials respond to light. Outside the lab, I like finding ways to turn those ideas into illustrations and interactive simulations.</p>
             </div>
-          </div>
-          <div>
-            <div className="accent-text text-xs font-extrabold uppercase tracking-[.16em] mb-3">A little about me</div>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-6">Physicist. Artist. Lifelong learner.</h2>
-            <div className="text-slate-600 text-lg leading-relaxed space-y-4">
-              <p>I'm <strong className="text-slate-900">Debasmita “Demi” Banerjee</strong>, a PhD candidate at CREOL, the College of Optics and Photonics at the University of Central Florida.</p>
-              <p>I work across nonlinear and quantum optics, multimode photonics, frequency-comb correlations and integrated photonics. I like problems where theory, experiment and visual intuition meet — and I keep finding excuses to turn light itself into art.</p>
-            </div>
-            <div className="mt-7 flex flex-wrap gap-2">
-              {['Nonlinear optics','Quantum optics','Integrated photonics','Ultrafast optics','Scientific art'].map((x) => <span key={x} className="dynamic-chip text-xs font-semibold px-3 py-1.5 rounded-full">{x}</span>)}
+            <div className="mt-7 flex flex-wrap gap-2 text-sm font-semibold">
+              <Link to="/research" className="accent-text underline underline-offset-4">Explore my research</Link>
+              <span className="px-2 text-slate-400" aria-hidden="true">·</span>
+              <a href="#independent-projects" className="accent-text underline underline-offset-4">See my independent projects</a>
             </div>
           </div>
         </div>
       </section>
-
 
       <section id="independent-projects" className="py-20 bg-white border-t border-slate-200 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
