@@ -17,6 +17,7 @@ const palettes = [
 export const Layout = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const { pathname, hash } = useLocation();
+  const homeIntroOnly = pathname === '/' && hash.length <= 1;
 
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
@@ -114,7 +115,7 @@ export const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="relative bg-slate-950 text-slate-300 py-12 overflow-hidden">
+      <footer hidden={homeIntroOnly} className="relative bg-slate-950 text-slate-300 py-12 overflow-hidden">
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{

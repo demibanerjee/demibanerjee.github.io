@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { combPaper, cvPdf } from '@/data/featuredResearch';
 import { OpticsHeroCanvas } from '@/app/components/OpticsHeroCanvas';
@@ -30,7 +30,19 @@ const Portrait = ({ large = false }: { large?: boolean }) => (
 );
 
 export const Home = () => {
+  const { hash } = useLocation();
+  const expanded = hash.length > 1;
   const titleRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(hash.slice(1));
+      target?.scrollIntoView();
+      if (hash === '#about') document.getElementById('about-heading')?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [expanded, hash]);
 
   useEffect(() => {
     let raf = 0;
@@ -77,7 +89,7 @@ export const Home = () => {
 
   return (
     <div className="flex flex-col">
-      <section aria-labelledby="hero-name" className="relative isolate flex min-h-[min(680px,88svh)] items-center overflow-hidden bg-slate-950 text-white">
+      <section aria-labelledby="hero-name" className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-slate-950 text-white">
         <OpticsHeroCanvas />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,6,23,.72)_0%,rgba(2,6,23,.3)_62%,transparent_100%)] pointer-events-none" />
 
@@ -114,7 +126,7 @@ export const Home = () => {
             <p>I study how nonlinear optics can generate and control quantum correlations in light.</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <a href="#about" className="pointer-events-auto inline-flex items-center rounded-full px-5 py-3 text-sm font-bold text-white dynamic-primary focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Learn more <span aria-hidden="true" className="ml-2">↓</span></a>
+            <Link to="/#about" aria-controls="homepage-details" aria-expanded={expanded} className="pointer-events-auto inline-flex items-center rounded-full px-5 py-3 text-sm font-bold text-white dynamic-primary focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Learn more <span aria-hidden="true" className="ml-2">↓</span></Link>
             <Link to="/research" className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Selected Research</Link>
             <a href={cvPdf} download className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Download CV <span className="text-xs">(PDF)</span></a>
           </div>
@@ -122,12 +134,13 @@ export const Home = () => {
         </div>
       </section>
 
+      <div id="homepage-details" hidden={!expanded}>
       <section id="about" aria-labelledby="about-heading" className="scroll-mt-20 border-t border-slate-200 bg-white py-16 md:py-20">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 sm:px-8 md:flex-row md:gap-12 lg:gap-16">
           <Portrait large />
           <div className="max-w-3xl">
             <div className="accent-text mb-3 text-xs font-extrabold uppercase tracking-[.16em]">A little about me</div>
-            <h2 id="about-heading" className="mb-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Physicist. Artist. Lifelong learner.</h2>
+            <h2 id="about-heading" tabIndex={-1} className="mb-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Physicist. Artist. Lifelong learner.</h2>
             <div className="space-y-4 text-lg leading-relaxed text-slate-600">
               <p>I go by Demi. Before joining CREOL, I earned my master’s in electrical engineering at the University of Southern California.</p>
               <p>My PhD takes me between theory and the lab. I model quantum correlations across optical frequency combs and use femtosecond pulses to measure how materials respond to light. Outside the lab, I like finding ways to turn those ideas into illustrations and interactive simulations.</p>
@@ -135,7 +148,7 @@ export const Home = () => {
             <div className="mt-7 flex flex-wrap gap-2 text-sm font-semibold">
               <Link to="/research" className="accent-text underline underline-offset-4">Explore my research</Link>
               <span className="px-2 text-slate-400" aria-hidden="true">·</span>
-              <a href="#independent-projects" className="accent-text underline underline-offset-4">See my independent projects</a>
+              <Link to="/#independent-projects" className="accent-text underline underline-offset-4">See my independent projects</Link>
             </div>
           </div>
         </div>
@@ -270,6 +283,7 @@ export const Home = () => {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 };
