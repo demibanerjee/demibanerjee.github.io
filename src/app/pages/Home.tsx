@@ -122,6 +122,25 @@ export const Home = () => {
         </div>
       </section>
 
+      <section id="about" aria-labelledby="about-heading" className="scroll-mt-20 border-t border-slate-200 bg-white py-16 md:py-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 sm:px-8 md:flex-row md:gap-12 lg:gap-16">
+          <Portrait large />
+          <div className="max-w-3xl">
+            <div className="accent-text mb-3 text-xs font-extrabold uppercase tracking-[.16em]">A little about me</div>
+            <h2 id="about-heading" className="mb-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Physicist. Artist. Lifelong learner.</h2>
+            <div className="space-y-4 text-lg leading-relaxed text-slate-600">
+              <p>I go by Demi. Before joining CREOL, I earned my master’s in electrical engineering at the University of Southern California.</p>
+              <p>My PhD takes me between theory and the lab. I model quantum correlations across optical frequency combs and use femtosecond pulses to measure how materials respond to light. Outside the lab, I like finding ways to turn those ideas into illustrations and interactive simulations.</p>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-2 text-sm font-semibold">
+              <Link to="/research" className="accent-text underline underline-offset-4">Explore my research</Link>
+              <span className="px-2 text-slate-400" aria-hidden="true">·</span>
+              <a href="#independent-projects" className="accent-text underline underline-offset-4">See my independent projects</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="selected-work" className="py-16 md:py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 id="selected-work" className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 mb-6">Selected research</h2>
@@ -142,25 +161,6 @@ export const Home = () => {
               <p className="mt-3 text-sm text-slate-700 leading-relaxed">I use a short pump pulse to excite a sample and a delayed probe pulse to track how its optical response evolves. Changing the delay lets me resolve dynamics too fast for a detector to capture directly.</p>
               <Link to="/research#ultrafast-experiments" className="inline-block mt-4 accent-text font-bold text-sm">Explore the research →</Link>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" aria-labelledby="about-heading" className="scroll-mt-20 border-t border-slate-200 bg-white py-16 md:py-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 sm:px-8 md:flex-row md:gap-12 lg:gap-16">
-          <Portrait large />
-          <div className="max-w-3xl">
-            <div className="accent-text mb-3 text-xs font-extrabold uppercase tracking-[.16em]">A little about me</div>
-            <h2 id="about-heading" className="mb-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Physicist. Artist. Lifelong learner.</h2>
-            <div className="space-y-4 text-lg leading-relaxed text-slate-600">
-              <p>I go by Demi. Before joining CREOL, I earned my master’s in electrical engineering at the University of Southern California.</p>
-              <p>My PhD takes me between theory and the lab. I model quantum correlations across optical frequency combs and use femtosecond pulses to measure how materials respond to light. Outside the lab, I like finding ways to turn those ideas into illustrations and interactive simulations.</p>
-            </div>
-            <div className="mt-7 flex flex-wrap gap-2 text-sm font-semibold">
-              <Link to="/research" className="accent-text underline underline-offset-4">Explore my research</Link>
-              <span className="px-2 text-slate-400" aria-hidden="true">·</span>
-              <a href="#independent-projects" className="accent-text underline underline-offset-4">See my independent projects</a>
-            </div>
           </div>
         </div>
       </section>
