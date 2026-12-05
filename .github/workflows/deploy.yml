@@ -3,6 +3,9 @@ name: Deploy Vite site to Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 0,12 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,6 +30,9 @@ jobs:
 
       - name: Install deps
         run: npm install
+
+      - name: Refresh public trackers
+        run: python3 scripts/update-trackers.py
 
       - name: Build
         run: npm run build

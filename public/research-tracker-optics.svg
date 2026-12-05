@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="188" viewBox="0 0 640 188">
+  <title>Frequency combs and cross-band correlations (schematic)</title>
+  <defs>
+    <linearGradient id="spectrum"><stop stop-color="#53d6ca"/><stop offset=".55" stop-color="#a9a3ff"/><stop offset="1" stop-color="#ffc88d"/></linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#35425e" stroke-opacity=".36"/></pattern>
+  </defs>
+  <path fill="#10172a" d="M0 0h640v188H0z"/>
+  <path fill="url(#grid)" d="M0 0h640v188H0z"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 131h548m-7-5 7 5-7 5" stroke="#a1b0ce" stroke-opacity=".60"/>
+    <path d="M126 84Q320-12 514 84M157 97Q320 12 483 97M126 84Q223 35 320 73M320 73Q417 35 514 84" stroke="url(#spectrum)" stroke-width="1.6" stroke-opacity=".78"/>
+    <path d="M80 130v-13m15 13v-20m15 20v-29m16 29V84m16 46v-41m15 41V97m16 33v-25m16 25v-18m16 18v-11m52 11v-11m16 11v-17m16 17v-28m16 28V88m15 42V73m15 57V88m16 42v-28m16 28v-17m16 17v-11m52 11v-11m16 11v-18m16 18v-25m16 25V97m15 33V89m16 41V84m16 46v-29m15 29v-20m15 20v-13" stroke="url(#spectrum)" stroke-width="2.5"/>
+  </g>
+  <g fill="url(#spectrum)"><circle cx="126" cy="84" r="3"/><circle cx="320" cy="73" r="3"/><circle cx="514" cy="84" r="3"/></g>
+  <text x="48" y="34" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2.1" fill="#cdd7f0">FREQUENCY COMBS</text>
+  <text x="48" y="155" font-family="Arial,sans-serif" font-size="11" letter-spacing=".6" fill="#a1b0ce">Cross-band correlations · schematic</text>
+  <text x="594" y="155" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#a1b0ce">Frequency</text>
+</svg>

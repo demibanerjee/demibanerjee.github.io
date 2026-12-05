@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { combPaper, cvPdf } from '@/data/featuredResearch';
 import { OpticsHeroCanvas } from '@/app/components/OpticsHeroCanvas';
+import { PressTracker, ResearchTracker, useHomeTrackers } from '@/app/components/HomeTrackers';
 import profileImg from '@/assets/debasmita-hero.webp';
 import researchSwarmPreview from '@/assets/researchswarm-preview.svg';
 
@@ -32,6 +33,7 @@ const Portrait = ({ large = false }: { large?: boolean }) => (
 export const Home = () => {
   const { hash } = useLocation();
   const expanded = hash.length > 1;
+  const { feeds, status: trackerStatus } = useHomeTrackers(expanded);
   const titleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -128,6 +130,7 @@ export const Home = () => {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link to="/#about" aria-controls="homepage-details" aria-expanded={expanded} className="pointer-events-auto inline-flex items-center rounded-full px-5 py-3 text-sm font-bold text-white dynamic-primary focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Learn more <span aria-hidden="true" className="ml-2">↓</span></Link>
             <Link to="/research" className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Selected Research</Link>
+            <Link to="/#independent-projects" className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Independent Projects</Link>
             <a href={cvPdf} download className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Download CV <span className="text-xs">(PDF)</span></a>
           </div>
           </div>
@@ -253,6 +256,7 @@ export const Home = () => {
           <div>
             <div className="accent-text text-xs font-extrabold uppercase tracking-[.16em] mb-2">Latest updates</div>
             <h2 className="text-3xl font-black tracking-tight text-slate-900 mb-7">What’s moving now</h2>
+            <PressTracker feed={feeds.press} status={trackerStatus} />
             <div className="space-y-4">
               {updates.map((u) => (
                 <article key={u.title} className="dynamic-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
@@ -280,6 +284,7 @@ export const Home = () => {
               ))}
             </div>
             <Link to="/lab-notes" className="inline-block mt-7 accent-text font-semibold text-sm">Follow the lab notes →</Link>
+            <ResearchTracker feed={feeds.research} status={trackerStatus} />
           </div>
         </div>
       </section>
