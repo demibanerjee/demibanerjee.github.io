@@ -6,6 +6,29 @@ import { OpticsHeroCanvas } from '@/app/components/OpticsHeroCanvas';
 import profileImg from '@/assets/debasmita-hero.webp';
 import researchSwarmPreview from '@/assets/researchswarm-preview.svg';
 
+const Portrait = ({ large = false }: { large?: boolean }) => (
+  <div
+    className={large
+      ? 'relative size-56 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#e6e5dd] shadow-lg ring-4 ring-slate-200/70 sm:size-64 lg:size-72'
+      : 'relative size-32 shrink-0 overflow-hidden rounded-full border-2 border-white/60 bg-[#e6e5dd] shadow-lg ring-4 ring-white/10 sm:size-36 md:size-40'}
+  >
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 scale-110 bg-cover bg-top opacity-65 blur-lg"
+      style={{ backgroundImage: `url(${profileImg})` }}
+    />
+    <img
+      src={profileImg}
+      alt="Debasmita Banerjee"
+      width="640"
+      height="853"
+      loading={large ? 'lazy' : 'eager'}
+      fetchPriority={large ? 'auto' : 'high'}
+      className="absolute top-0 left-1/2 h-auto w-[86%] max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)]"
+    />
+  </div>
+);
+
 export const Home = () => {
   const titleRef = useRef<HTMLDivElement>(null);
 
@@ -59,14 +82,7 @@ export const Home = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,6,23,.72)_0%,rgba(2,6,23,.3)_62%,transparent_100%)] pointer-events-none" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-4 px-5 pt-9 pb-32 text-center pointer-events-none sm:px-8 md:gap-5 md:pt-12">
-          <img
-            src={profileImg}
-            alt="Debasmita Banerjee"
-            width="640"
-            height="853"
-            fetchPriority="high"
-            className="size-36 shrink-0 rounded-full border-2 border-white/60 object-cover object-top shadow-lg ring-4 ring-white/10 sm:size-44 md:size-48"
-          />
+          <Portrait />
           <div>
           <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center">
             <div aria-hidden="true"
@@ -132,14 +148,7 @@ export const Home = () => {
 
       <section id="about" aria-labelledby="about-heading" className="scroll-mt-20 border-t border-slate-200 bg-white py-16 md:py-20">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 sm:px-8 md:flex-row md:gap-12 lg:gap-16">
-          <img
-            src={profileImg}
-            alt="Debasmita Banerjee"
-            width="640"
-            height="853"
-            loading="lazy"
-            className="size-56 shrink-0 rounded-full border-2 border-white object-cover object-top shadow-lg ring-4 ring-slate-200/70 sm:size-64 lg:size-72"
-          />
+          <Portrait large />
           <div className="max-w-3xl">
             <div className="accent-text mb-3 text-xs font-extrabold uppercase tracking-[.16em]">A little about me</div>
             <h2 id="about-heading" className="mb-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Physicist. Artist. Lifelong learner.</h2>
