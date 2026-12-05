@@ -1,12 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { combPaper, cvPdf } from '@/data/featuredResearch';
 import { OpticsHeroCanvas } from '@/app/components/OpticsHeroCanvas';
 import profileImg from '@/assets/hero.png';
 import researchSwarmPreview from '@/assets/researchswarm-preview.svg';
 
 export const Home = () => {
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let raf = 0;
@@ -59,10 +60,10 @@ export const Home = () => {
 
         <div className="relative z-10 max-w-5xl mx-auto px-4 text-center pointer-events-none">
           <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center">
-            <h1
+            <div aria-hidden="true"
               ref={titleRef}
               onMouseMove={handleMouseMove}
-              className="relative text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 bg-clip-text text-transparent select-none pb-2 pointer-events-auto"
+              className="relative text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-4 bg-clip-text text-transparent select-none pb-2 pointer-events-auto"
               style={{
                 '--mouse-x': '-9999px',
                 '--mouse-y': '-9999px',
@@ -79,17 +80,41 @@ export const Home = () => {
               } as React.CSSProperties}
             >
               LIGHT & MATTER<br />INTERACTION
-            </h1>
+            </div>
           </motion.div>
 
-          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .2 }} className="text-xl md:text-2xl text-slate-300 mb-8 font-light max-w-3xl mx-auto">
-            Hi, I am Demi — this is my personal website exploring light and matter interaction at the quantum limit.
-          </motion.p>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Debasmita Banerjee</h1>
+          <p className="mt-2 mb-6 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto">
+            PhD candidate at CREOL, University of Central Florida. I study how nonlinear optics can generate and control quantum correlations in light.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pointer-events-auto">
+            <Link to="/research" className="px-5 sm:px-7 py-3 rounded-full font-semibold text-white dynamic-primary">Selected Research</Link>
+            <a href={cvPdf} download className="px-5 sm:px-7 py-3 border border-white/50 hover:bg-white/10 rounded-full font-semibold backdrop-blur-sm transition-all">Download CV <span className="text-xs">(PDF)</span></a>
+          </div>
+        </div>
+      </section>
 
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, delay: .4 }} className="flex justify-center gap-4 pointer-events-auto">
-            <Link to="/research" className="px-8 py-3 rounded-full font-semibold text-white dynamic-primary">Explore Research</Link>
-            <Link to="/time-art" className="px-8 py-3 bg-transparent border border-white/30 hover:bg-white/10 rounded-full font-semibold backdrop-blur-sm transition-all">Time + Art</Link>
-          </motion.div>
+      <section aria-labelledby="selected-work" className="py-16 md:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="selected-work" className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 mb-6">Selected research</h2>
+          <div className="grid md:grid-cols-[1.3fr_1fr] gap-5">
+            <article className="dynamic-card rounded-2xl border border-slate-200 p-6">
+              <p className="accent-text text-xs font-bold mb-2">{combPaper.citation}</p>
+              <h3 className="text-xl font-bold text-slate-900">{combPaper.title}</h3>
+              <figure className="mt-4">
+                <img src={`${import.meta.env.BASE_URL}multi-comb-schematic.svg`} alt="Diagram of a shared idler coupling three spectrally separated groups of comb lines" width="600" height="190" className="w-full rounded-xl" />
+                <figcaption className="mt-2 text-xs text-slate-500">Concept sketch: one shared idler couples distinct frequency combs.</figcaption>
+              </figure>
+              <p className="mt-4 text-sm text-slate-700 leading-relaxed">We showed theoretically that a shared idler can link widely separated frequency bands, generating quantum squeezing and entanglement. I contributed to the simulations.</p>
+              <a href={combPaper.url} className="inline-block mt-4 accent-text font-bold text-sm">Read the published paper →</a>
+            </article>
+            <article className="dynamic-card rounded-2xl border border-slate-200 p-6">
+              <p className="accent-text text-xs font-bold mb-2">Ultrafast experiments</p>
+              <h3 className="text-xl font-bold text-slate-900">Femtosecond pump–probe spectroscopy</h3>
+              <p className="mt-3 text-sm text-slate-700 leading-relaxed">I use a short pump pulse to excite a sample and a delayed probe pulse to track how its optical response evolves. Changing the delay lets me resolve dynamics too fast for a detector to capture directly.</p>
+              <Link to="/research#ultrafast-experiments" className="inline-block mt-4 accent-text font-bold text-sm">Explore the research →</Link>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -105,7 +130,7 @@ export const Home = () => {
             <div className="accent-text text-xs font-extrabold uppercase tracking-[.16em] mb-3">A little about me</div>
             <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 mb-6">Physicist. Artist. Lifelong learner.</h2>
             <div className="text-slate-600 text-lg leading-relaxed space-y-4">
-              <p>I'm <strong className="text-slate-900">Debasmita “Demi” Banerjee</strong>, a PhD student at CREOL, the College of Optics and Photonics at the University of Central Florida.</p>
+              <p>I'm <strong className="text-slate-900">Debasmita “Demi” Banerjee</strong>, a PhD candidate at CREOL, the College of Optics and Photonics at the University of Central Florida.</p>
               <p>I work across nonlinear and quantum optics, multimode photonics, frequency-comb correlations and integrated photonics. I like problems where theory, experiment and visual intuition meet — and I keep finding excuses to turn light itself into art.</p>
             </div>
             <div className="mt-7 flex flex-wrap gap-2">

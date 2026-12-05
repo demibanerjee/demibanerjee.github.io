@@ -1,5 +1,6 @@
 import React from 'react';
 import { Download, Mail, MapPin, Globe, Linkedin } from 'lucide-react';
+import { cvPdf } from '@/data/featuredResearch';
 import { cvData } from '@/data/cvData';
 
 export const CV = () => {
@@ -7,11 +8,10 @@ export const CV = () => {
     <div className="bg-white min-h-screen py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 shadow-2xl bg-white border border-slate-200 p-8 md:p-16 min-h-[1100px] relative">
         
-        {/* Download Button (Fixed on mobile, absolute on desktop) */}
-        <div className="absolute top-4 right-4 print:hidden">
-          <button className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-md hover:bg-slate-800 shadow-sm transition-colors" onClick={() => window.print()}>
-            <Download size={16} /> <span className="text-sm font-semibold">Print / PDF</span>
-          </button>
+        <div className="mb-5 flex justify-end print:hidden">
+          <a href={cvPdf} download className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-md hover:bg-slate-800 shadow-sm transition-colors">
+            <Download size={16} /> <span className="text-sm font-semibold">Download PDF</span>
+          </a>
         </div>
 
         {/* Header */}

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Linkedin, Github, Mail } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +16,11 @@ const palettes = [
 
 export const Layout = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   useEffect(() => {
     const phaseMs = 10 * 60 * 1000;

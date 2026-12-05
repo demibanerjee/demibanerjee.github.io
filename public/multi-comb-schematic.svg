@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190">
+  <rect width="600" height="190" rx="14" fill="#f8fafc"/>
+  <g stroke="#64748b" fill="none" stroke-width="1.5" stroke-linecap="round">
+    <path d="M104 132H540m-7-5 7 5-7 5"/>
+    <path d="M300 43C266 55 185 55 167 74m133-31v31m0-31c34 12 115 12 133 31" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="#334155" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">
+    <text x="300" y="32">Shared idler</text>
+    <text x="167" y="155">Comb A</text><text x="300" y="155">Comb B</text><text x="433" y="155">Comb C</text>
+    <text x="300" y="176" font-size="12">Optical frequency (schematic)</text>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path stroke="#0f766e" d="M143 131v-25m12 25V96m12 35V84m12 47V96m12 35v-25"/>
+    <path stroke="#6d28d9" d="M276 131v-25m12 25V96m12 35V84m12 47V96m12 35v-25"/>
+    <path stroke="#b45309" d="M409 131v-25m12 25V96m12 35V84m12 47V96m12 35v-25"/>
+  </g>
+</svg>

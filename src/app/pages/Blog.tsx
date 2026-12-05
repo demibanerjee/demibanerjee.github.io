@@ -4,6 +4,7 @@ import { Clock, ArrowRight, Plus, X, Sparkles } from 'lucide-react';
 import { BlogPost } from '@/data/mockData';
 import { api } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ReadingList } from '@/app/components/ReadingList';
 import { AuthModal } from '@/app/components/AuthModal';
 import { toast } from 'sonner';
 
@@ -140,6 +141,7 @@ export const Blog = () => {
           )}
         </div>
       </section>
+      <ReadingList />
     </div>
   );
 };

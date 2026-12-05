@@ -5,7 +5,7 @@ export const cvData = {
     name: "Debasmita Banerjee",
     email: "debasmita.banerjee@ucf.edu",
     location: "Orlando, FL",
-    website: "https://demical.github.io",
+    website: "https://demibanerjee.github.io/",
     linkedin: "demibanerjee",
     linkedinUrl: "https://www.linkedin.com/in/demibanerjee/"
   },
@@ -99,9 +99,9 @@ export const cvData = {
     {
       authors: "S. Pontula, D. Banerjee, M. Soljačić, Y. Salamin",
       title:
-        "Long-range multipartite entanglement and quantum correlations in a multi-frequency comb system",
-      journal: "Physical Review Letters",
-      details: "2025 (under review)"
+        "Long-range spectral entanglement and quantum correlations in highly nondegenerate multi-comb and ultrafast systems",
+      journal: "Light: Science & Applications",
+      details: "15, 394 (2026). DOI: 10.1038/s41377-026-02491-3"
     },
     {
       authors: "D. Banerjee et al.",
