@@ -73,28 +73,56 @@ def press(host, source):
             rows.append(record(title, url, source, post.get("date")))
     return rows
 
+RESEARCH_QUERIES = (
+    "hybrid discrete continuous variable multipartite entanglement optical photons polarization photon number",
+    "continuous-variable quantum optics squeezed light photonic quantum states homodyne",
+    "quantum optical parametric oscillators amplifiers generators down conversion cascaded chi2",
+    "integrated quantum photonics thin-film lithium niobate entanglement squeezed light waveguide",
+    "quantum optical frequency combs frequency bin entanglement optical microcombs",
+    "ultrafast nonlinear optics femtosecond pump probe spectroscopy Z-scan nonlinear optical characterization",
+)
+
 def relevant(title, abstract=""):
-    s = clean(title).lower()
-    t = (s + " " + clean(abstract).lower())[:10000]
-    combs = ("frequency comb", "frequency microcomb", "optical comb", "dual-comb", "microcomb", "micro-comb")
-    quantum = ("entangl", "squeez", "quantum correlation", "photon-pair", "photon pair", "continuous-variable")
-    ultra = ("ultrafast", "femtosecond", "pump-probe", "pump–probe", "subpicosecond")
-    nonlinear = ("nonlinear", "wave mixing", "frequency conversion", "parametric amplification", "spectroscopy")
-    if any(x in s for x in ("wireless link", "wireless communications", "spectral efficiency", "multiplexed communication")) and not any(x in t for x in quantum):
+    s = re.sub(r"[‐‑‒–—−]", "-", clean(title).lower())
+    t = (s + " " + re.sub(r"[‐‑‒–—−]", "-", clean(abstract).lower()))[:10000]
+    optical = re.search(r"optic|photon|polariz|squeezed light|waveguide|photonic cavity|frequency comb", t)
+    quantum = re.search(r"quantum|entangl|squeez|biphoton|photon[- ]pair|single[- ]photon|fock state", t)
+    cvdv = re.search(r"continuous[- ]variables?|discrete[- ]variables?|\bcv[- /]+dv\b|hybrid.*entangl|entangl.*hybrid", s)
+    integrated = re.search(r"integrated|on[- ]chip|waveguide|lithium niobate|nanophotonic|photonic chip|silicon photonic", s)
+    parametric = re.search(r"parametric (?:oscillat|amplif|generat|down[- ]?conver|source)|spontaneous parametric|cascaded.{0,36}(?:down[- ]?conversion|three[- ]wave mixing)|\b(?:opo|opg|opa|spdc)s?\b", s)
+    comb = re.search(r"frequency (?:micro)?combs?|optical combs?|dual[- ]comb|micro[- ]?comb|frequency[- ]bins?", s)
+    ultrafast = re.search(r"ultrafast|femtosecond|subpicosecond|pump[- ]probe|transient absorption|z[- ]scan", s)
+    nonlinear = re.search(r"nonlinear|pump[- ]probe|spectroscop|frequency conversion|wave mixing|transient absorption|z[- ]scan|pulse characterization", t)
+    if re.search(r"wireless link|wireless communicat|spectral efficiency|multiplexed communicat", s) and not quantum:
         return None
-    if any(x in s for x in combs) or (any(x in t for x in combs) and any(x in s for x in quantum)):
+    if optical and (cvdv or (re.search(r"multipartite|genuine tripartite|number[- ]polarization", s) and "entangl" in s)):
+        return "Hybrid entanglement · CV/DV"
+    if optical and parametric and (quantum or re.search(r"cascad|down[- ]?conversion", s)):
+        return "Quantum parametric sources"
+    if optical and integrated and quantum:
+        return "Integrated quantum photonics"
+    if comb and (quantum or re.search(r"optical|electro[- ]optic|microcomb|kerr|frequency comb", s)):
         return "Frequency combs"
-    if any(x in s for x in quantum) and any(x in t for x in ("photon", "optic", "frequency", "light", "cavity")):
-        return "Quantum optics"
-    if any(x in s for x in ultra) and any(x in t for x in nonlinear):
-        return "Ultrafast optics"
+    if ultrafast and nonlinear:
+        return "Ultrafast nonlinear optics"
+    if optical and (re.search(r"quantum optics|squeez|entangl|quantum correlation|biphoton|photon[- ]pair|single[- ]photon|homodyne", s) or (quantum and re.search(r"bell state|photon number|fock state", s))):
+        return "Quantum states of light"
     return None
 
 def preprints():
     atom = "{http://www.w3.org/2005/Atom}"
-    after = (NOW - timedelta(days=25)).strftime("%Y%m%d")
-    q = '(cat:physics.optics OR cat:quant-ph) AND (ti:"frequency comb" OR ti:microcomb OR ti:squeezing OR (ti:entanglement AND abs:photon) OR (ti:ultrafast AND abs:nonlinear) OR ti:"pump probe") AND submittedDate:[' + after + '0000 TO ' + TODAY.strftime("%Y%m%d") + '2359]'
-    u = "https://export.arxiv.org/api/query?" + urlencode({"search_query": q, "max_results": 45, "sortBy": "submittedDate", "sortOrder": "descending"})
+    after = (NOW - timedelta(days=42)).strftime("%Y%m%d")
+    terms = (
+        'ti:"frequency comb" OR ti:microcomb OR ti:"frequency bin" OR ti:"squeezed light" OR ti:squeezing '
+        'OR (ti:entanglement AND (abs:photon OR abs:optical)) '
+        'OR ((ti:"continuous variable" OR ti:"discrete variable" OR ti:"hybrid entanglement") AND (abs:optical OR abs:photon)) '
+        'OR ti:"parametric down conversion" OR ti:"parametric amplification" OR ti:"parametric oscillator" '
+        'OR ti:"parametric generation" OR (ti:SPDC AND abs:photon) '
+        'OR ti:"integrated quantum photonics" OR ((ti:waveguide OR ti:"lithium niobate") AND (abs:entanglement OR abs:squeezing OR abs:photon)) '
+        'OR ti:"pump probe" OR ti:"z scan" OR ((ti:ultrafast OR ti:femtosecond) AND (abs:nonlinear OR abs:spectroscopy))'
+    )
+    q = '(cat:physics.optics OR cat:quant-ph) AND (' + terms + ') AND submittedDate:[' + after + '0000 TO ' + TODAY.strftime("%Y%m%d") + '2359]'
+    u = "https://export.arxiv.org/api/query?" + urlencode({"search_query": q, "max_results": 100, "sortBy": "submittedDate", "sortOrder": "descending"})
     xml = download(u)
     if b"<!DOCTYPE" in xml.upper() or b"<!ENTITY" in xml.upper():
         raise ValueError("Unexpected XML declaration")
@@ -111,21 +139,39 @@ def preprints():
             rows.append(record(title, identifier, "arXiv · preprint", e.findtext(atom + "published"), topic=topic))
     return rows
 
-def crossref():
-    query = urlencode({"filter": "from-online-pub-date:" + (TODAY - timedelta(days=18)).isoformat() + ",type:journal-article",
-        "query.bibliographic": "quantum optics frequency comb squeezing entanglement ultrafast nonlinear optics",
-        "rows": 35, "select": "DOI,title,container-title,published-online,published,type"})
+def crossref_query(terms):
+    earliest = (TODAY - timedelta(days=42)).isoformat()
+    query = urlencode({"filter": f"from-pub-date:{earliest},until-pub-date:{TODAY},type:journal-article",
+        "query.bibliographic": terms, "rows": 24,
+        "select": "DOI,title,container-title,published-online,published-print,published,abstract"})
     result = json.loads(download("https://api.crossref.org/works?" + query))["message"]["items"]
+    if not isinstance(result, list):
+        raise ValueError("Expected a list of Crossref works")
     rows = []
     for work in result:
         title = (work.get("title") or [""])[0]
-        topic = relevant(title)
+        topic = relevant(title, work.get("abstract", ""))
         source, doi = (work.get("container-title") or [""])[0], work.get("DOI", "")
-        dates = (work.get("published-online") or work.get("published") or {}).get("date-parts", [[]])[0]
-        if topic and re.fullmatch(r"10\.\d{4,9}/\S+", doi) and len(dates) == 3:
-            date = f"{dates[0]:04d}-{dates[1]:02d}-{dates[2]:02d}"
-            rows.append(record(title, "https://doi.org/" + doi, source, date, topic=topic))
+        calendar_dates = []
+        for field in ("published-online", "published", "published-print"):
+            dates = (work.get(field) or {}).get("date-parts", [[]])[0]
+            if len(dates) == 3:
+                try:
+                    calendar_dates.append(datetime(*dates).date())
+                except (ValueError, TypeError):
+                    continue
+        if topic and re.fullmatch(r"10\.\d{4,9}/\S+", doi) and calendar_dates:
+            first = min(calendar_dates).isoformat()
+            if earliest <= first <= TODAY.isoformat():
+                rows.append(record(title, "https://doi.org/" + doi, source, first, topic=topic))
     return rows
+
+def crossref():
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(lambda terms: try_source("Crossref topic", crossref_query, terms), RESEARCH_QUERIES))
+    if not any(ok for ok, _ in results):
+        raise ValueError("All Crossref topic queries failed")
+    return [row for _, rows in results for row in rows]
 
 def try_source(label, fn, *args):
     try:
@@ -146,6 +192,28 @@ def unique(rows, cap):
             titles.add(title)
             urls.add(url)
     return result[:cap]
+
+def balanced_research(rows, cap):
+    threshold = (TODAY - timedelta(days=60)).isoformat()
+    cleaned = []
+    for raw in rows:
+        if not isinstance(raw, dict) or raw.get("date", "") < threshold:
+            continue
+        old_topic = raw.get("topic")
+        # Keep labels that were assigned with access to the abstract.
+        topic = old_topic if old_topic in ("Hybrid entanglement · CV/DV", "Quantum parametric sources", "Integrated quantum photonics", "Frequency combs", "Ultrafast nonlinear optics", "Quantum states of light") else relevant(raw.get("title", ""))
+        if topic:
+            cleaned.append({**raw, "topic": topic})
+    ranked = unique(cleaned, 200)
+    first, rest, seen = [], [], set()
+    for row in ranked:
+        topic = row["topic"]
+        if topic in seen:
+            rest.append(row)
+        else:
+            first.append(row)
+            seen.add(topic)
+    return (first + rest)[:cap]
 
 def main():
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -180,7 +248,8 @@ def main():
             payload[group] = old
         else:
             joined = [r for k in keys for r in got[k][1]] + seeds + old.get("items", [])
-            payload[group] = {"checkedAt": checked if ok else old.get("checkedAt"), "items": unique(joined, cap)}
+            payload[group] = {"checkedAt": checked if ok else old.get("checkedAt"),
+                "items": balanced_research(joined, cap) if group == "research" else unique(joined, cap)}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

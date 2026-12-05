@@ -1,6 +1,6 @@
 {
   "press": {
-    "checkedAt": "2026-12-05T19:28:49+00:00",
+    "checkedAt": "2026-12-05T20:56:14+00:00",
     "items": [
       {
         "title": "CREOL Ph.D. Student Recognized for Quantum Photonics Research and STEM Education",
@@ -41,8 +41,22 @@
     ]
   },
   "research": {
-    "checkedAt": "2026-12-05T19:28:49+00:00",
+    "checkedAt": "2026-12-05T20:56:14+00:00",
     "items": [
+      {
+        "title": "Structured-light-mediated hybrid entanglement between photon polarization and electronic orbital angular momentum",
+        "url": "https://doi.org/10.1103/5qn8-yxrn",
+        "source": "Physical Review A",
+        "date": "2026-12-04",
+        "topic": "Hybrid entanglement · CV/DV"
+      },
+      {
+        "title": "Generalized protocol for the preparation of bright Schrödinger cat states via degenerate spontaneous parametric down-conversion with photon-number measurement",
+        "url": "https://doi.org/10.1103/sw9t-kfcl",
+        "source": "Physical Review A",
+        "date": "2026-12-04",
+        "topic": "Quantum parametric sources"
+      },
       {
         "title": "Using spectral-power feedback to stabilize a broadband resonant electro-optic frequency comb",
         "url": "https://doi.org/10.1364/ol.618144",
@@ -51,11 +65,32 @@
         "topic": "Frequency combs"
       },
       {
-        "title": "Cavity-enhanced double-resonance optical polarization spectroscopy using a frequency comb probe",
-        "url": "https://doi.org/10.1364/oe.618829",
-        "source": "Optics Express",
+        "title": "Ultrafast Charge Transfer Inducing Nonlinear Absorption Conversion in Type I Te/MoS2 Heterostructure for All-Optical Logic Gates",
+        "url": "https://doi.org/10.1021/acs.nanolett.6c04906",
+        "source": "Nano Letters",
         "date": "2026-12-03",
-        "topic": "Frequency combs"
+        "topic": "Ultrafast nonlinear optics"
+      },
+      {
+        "title": "Transfer of quadrature squeezing via molecular modulation in hydrogen-filled hollow-core anti-resonant fibers",
+        "url": "https://arxiv.org/abs/2612.05692v1",
+        "source": "arXiv · preprint",
+        "date": "2026-12-03",
+        "topic": "Quantum states of light"
+      },
+      {
+        "title": "Single-mode vacuum squeezing with an integrated photonic Fabry-Perot Bragg-grating microresonator",
+        "url": "https://arxiv.org/abs/2612.04771v1",
+        "source": "arXiv · preprint",
+        "date": "2026-12-03",
+        "topic": "Integrated quantum photonics"
+      },
+      {
+        "title": "Improving generation of noisy multipartite entanglement with a nonlinearly parametrized quantum transformer",
+        "url": "https://doi.org/10.1103/s746-92nr",
+        "source": "Physical Review A",
+        "date": "2026-12-04",
+        "topic": "Hybrid entanglement · CV/DV"
       },
       {
         "title": "Two-step high-accuracy microwave frequency measurement and time–frequency analysis based on optical frequency combs",
@@ -65,109 +100,74 @@
         "topic": "Frequency combs"
       },
       {
-        "title": "Transfer of quadrature squeezing via molecular modulation in hydrogen-filled hollow-core anti-resonant fibers",
-        "url": "https://arxiv.org/abs/2612.05692v1",
+        "title": "Hollow-Core Fibre Optical Parametric Oscillators",
+        "url": "https://arxiv.org/abs/2612.05464v1",
         "source": "arXiv · preprint",
         "date": "2026-12-03",
-        "topic": "Quantum optics"
+        "topic": "Quantum parametric sources"
+      },
+      {
+        "title": "Degenerate Parametric Amplification in a Superconducting Millimeter-Wave Nanowire Resonator",
+        "url": "https://arxiv.org/abs/2612.05234v1",
+        "source": "arXiv · preprint",
+        "date": "2026-12-03",
+        "topic": "Quantum parametric sources"
       },
       {
         "title": "Heralded Dual-Rail Hybrid DV--CV Entanglement and Teleportation",
         "url": "https://arxiv.org/abs/2612.05013v1",
         "source": "arXiv · preprint",
         "date": "2026-12-03",
-        "topic": "Quantum optics"
+        "topic": "Hybrid entanglement · CV/DV"
       },
       {
         "title": "Squeezing-invariant bosonic codes",
         "url": "https://arxiv.org/abs/2612.04963v1",
         "source": "arXiv · preprint",
         "date": "2026-12-03",
-        "topic": "Quantum optics"
+        "topic": "Quantum states of light"
       },
       {
-        "title": "Single-mode vacuum squeezing with an integrated photonic Fabry-Perot Bragg-grating microresonator",
-        "url": "https://arxiv.org/abs/2612.04771v1",
-        "source": "arXiv · preprint",
+        "title": "Cavity-enhanced double-resonance optical polarization spectroscopy using a frequency comb probe",
+        "url": "https://doi.org/10.1364/oe.618829",
+        "source": "Optics Express",
         "date": "2026-12-03",
-        "topic": "Quantum optics"
+        "topic": "Frequency combs"
       },
       {
         "title": "Simulating Bianchi-I cosmological creation of entangled photon pairs in an accelerating dielectric waveguide",
         "url": "https://arxiv.org/abs/2612.04499v1",
         "source": "arXiv · preprint",
         "date": "2026-12-02",
-        "topic": "Quantum optics"
+        "topic": "Integrated quantum photonics"
       },
       {
         "title": "Entanglement-enhanced multimode boson bunching",
         "url": "https://arxiv.org/abs/2612.04308v1",
         "source": "arXiv · preprint",
         "date": "2026-12-02",
-        "topic": "Quantum optics"
+        "topic": "Quantum states of light"
       },
       {
         "title": "Fully cladded thin-film lithium niobate soliton microcombs for optical frequency division",
         "url": "https://arxiv.org/abs/2612.03555v1",
         "source": "arXiv · preprint",
         "date": "2026-12-02",
-        "topic": "Frequency combs"
+        "topic": "Integrated quantum photonics"
       },
       {
         "title": "Using Collective Emission for Squeezed Light Generation",
         "url": "https://arxiv.org/abs/2612.03009v1",
         "source": "arXiv · preprint",
         "date": "2026-12-02",
-        "topic": "Quantum optics"
+        "topic": "Quantum states of light"
       },
       {
-        "title": "Hardware-efficient optical frequency comb-based self-homodyne joint WDM-SDM reception",
-        "url": "https://doi.org/10.1364/oe.618324",
-        "source": "Optics Express",
+        "title": "Cavity-enhanced dual-comb spectroscopy based on passive coherent optical–optical modulated frequency combs",
+        "url": "https://doi.org/10.1063/5.0357714",
+        "source": "APL Photonics",
         "date": "2026-12-01",
         "topic": "Frequency combs"
-      },
-      {
-        "title": "Spatiotemporal Z-scan of structured femtosecond beams: a semi-analytical model incorporating dispersion and self-phase modulation for ultrafast nonlinear characterization",
-        "url": "https://doi.org/10.1007/s11082-026-09221-4",
-        "source": "Optical and Quantum Electronics",
-        "date": "2026-12-01",
-        "topic": "Ultrafast optics"
-      },
-      {
-        "title": "TM photonic crystal cavities in silicon-carbide-on-insulator with engineered outcoupling for remote entanglement",
-        "url": "https://arxiv.org/abs/2612.02583v1",
-        "source": "arXiv · preprint",
-        "date": "2026-12-01",
-        "topic": "Quantum optics"
-      },
-      {
-        "title": "Structure-dependent squeezing and readout performance of Josephson array parametric amplifiers: Kerr-free SNAIL cells outperform fluxonium and Blochnium",
-        "url": "https://arxiv.org/abs/2612.02174v1",
-        "source": "arXiv · preprint",
-        "date": "2026-12-01",
-        "topic": "Quantum optics"
-      },
-      {
-        "title": "Thermal effects induced by nonlinear absorption in gases: a frontier of ultrafast high-power optics applications",
-        "url": "https://doi.org/10.1364/oe.612033",
-        "source": "Optics Express",
-        "date": "2026-11-30",
-        "topic": "Ultrafast optics"
-      },
-      {
-        "title": "Intelligent polarization-multiplexed dual-comb mode-locked fiber laser based on a hybrid genetic algorithm and Bayesian optimization",
-        "url": "https://doi.org/10.1364/oe.615562",
-        "source": "Optics Express",
-        "date": "2026-11-30",
-        "topic": "Frequency combs"
-      },
-      {
-        "title": "Entanglement swapping through a spin-orbit hybrid qubit interface",
-        "url": "https://arxiv.org/abs/2611.41647v1",
-        "source": "arXiv · preprint",
-        "date": "2026-11-30",
-        "topic": "Quantum optics"
       }
     ]
   }

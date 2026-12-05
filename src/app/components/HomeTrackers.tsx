@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-type Entry = { title: string; url: string; source: string; date?: string; summary?: string };
+type Entry = { title: string; url: string; source: string; date?: string; summary?: string; topic?: string };
 type Feed = { checkedAt: string | null; items: Entry[] };
 type Trackers = { press: Feed; research: Feed };
 
@@ -67,10 +67,11 @@ function FeedEntries({ feed, status, research }: { feed: Feed; status: string; r
 
   return (
     <ul className="mt-4 divide-y divide-slate-200">
-      {feed.items.slice(0, research ? 5 : 4).map(item => (
+      {feed.items.slice(0, research ? 6 : 4).map(item => (
         <li key={item.url} className="py-3 first:pt-0 last:pb-0">
           <div className="flex flex-wrap gap-x-2 text-xs text-slate-500">
             <span className="font-semibold text-slate-600">{item.source}</span>
+            {research && typeof item.topic === 'string' && <span className="accent-text font-medium">{item.topic}</span>}
             {publicationDate(item.date) && <time dateTime={item.date}>{publicationDate(item.date)}</time>}
           </div>
           <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm font-semibold leading-snug text-slate-900 hover:underline focus-visible:underline">
@@ -106,16 +107,15 @@ export function ResearchTracker({ feed, status }: { feed: Feed; status: string }
     <section aria-labelledby="research-tracker-title" className="dynamic-card mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <img
         src={`${import.meta.env.BASE_URL}research-tracker-optics.svg`}
-        alt="Illustrated frequency-comb lines with arcs showing connections between distant frequency bands"
+        alt="Illustration of an ultrafast pulse coupling through a photonic chip into correlated optical modes"
         className="block h-auto w-full border-b border-slate-200"
         width="640"
         height="188"
         loading="lazy"
       />
       <div className="p-5 sm:p-6">
-        <p className="accent-text text-[10px] font-extrabold uppercase tracking-[.13em]">Checked twice daily</p>
         <h3 id="research-tracker-title" className="mt-1 text-lg font-bold text-slate-900">Research tracker</h3>
-        <p className="mt-1 text-xs leading-relaxed text-slate-600">New papers and preprints on quantum optics, frequency combs, and ultrafast nonlinear optics.</p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-600">Recent papers and preprints across quantum and ultrafast optics: hybrid entanglement, CV and DV quantum optics, quantum OPOs, OPGs and OPAs, integrated quantum photonics, frequency combs, and nonlinear spectroscopy.</p>
         <FeedEntries feed={feed} status={status} research />
         <FeedTime checkedAt={feed.checkedAt} research />
       </div>
