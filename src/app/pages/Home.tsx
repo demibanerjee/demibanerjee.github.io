@@ -56,19 +56,19 @@ export const Home = () => {
     <div className="flex flex-col">
       <section aria-labelledby="hero-name" className="relative isolate flex min-h-[min(680px,88svh)] items-center overflow-hidden bg-slate-950 text-white">
         <OpticsHeroCanvas />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/50 to-slate-950/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,6,23,.72)_0%,rgba(2,6,23,.3)_62%,transparent_100%)] pointer-events-none" />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pt-10 pb-36 text-center pointer-events-none sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,.62fr)] md:gap-12 md:pt-16 md:text-left lg:gap-20">
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-4 px-5 pt-9 pb-32 text-center pointer-events-none sm:px-8 md:gap-5 md:pt-12">
           <img
             src={profileImg}
             alt="Debasmita Banerjee"
             width="640"
             height="853"
             fetchPriority="high"
-            className="mx-auto aspect-[4/5] h-auto w-36 rounded-[1.25rem] border border-white/25 object-cover object-[center_42%] shadow-2xl sm:w-44 md:order-2 md:w-full md:max-w-[17rem] lg:max-w-[19rem]"
+            className="size-32 shrink-0 rounded-full border-2 border-white/60 object-cover object-[center_42%] shadow-lg ring-4 ring-white/10 sm:size-36 md:size-40"
           />
-          <div className="md:order-1">
-          <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center md:justify-start">
+          <div>
+          <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center">
             <div aria-hidden="true"
               ref={titleRef}
               onMouseMove={handleMouseMove}
@@ -93,11 +93,11 @@ export const Home = () => {
           </motion.div>
 
           <h1 id="hero-name" className="text-4xl font-black leading-none tracking-tight text-white sm:text-5xl lg:text-6xl">Debasmita Banerjee</h1>
-          <div className="mx-auto mt-4 mb-6 max-w-xl space-y-1 text-base leading-relaxed text-slate-100 md:mx-0 lg:text-lg">
+          <div className="mx-auto mt-4 mb-6 max-w-xl space-y-1 text-base leading-relaxed text-slate-100 lg:text-lg">
             <p>PhD candidate at CREOL, University of Central Florida.</p>
             <p>I study how nonlinear optics can generate and control quantum correlations in light.</p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a href="#about" className="pointer-events-auto inline-flex items-center rounded-full px-5 py-3 text-sm font-bold text-white dynamic-primary focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Learn more <span aria-hidden="true" className="ml-2">↓</span></a>
             <Link to="/research" className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Selected Research</Link>
             <a href={cvPdf} download className="pointer-events-auto rounded-full border border-white/45 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Download CV <span className="text-xs">(PDF)</span></a>
