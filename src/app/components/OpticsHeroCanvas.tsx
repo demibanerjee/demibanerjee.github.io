@@ -323,18 +323,21 @@ export const OpticsHeroCanvas = () => {
   }, []);
 
   const hints: Record<Mode, string> = {
-    field: 'move · bend light   |   click · launch a wave   |   hold · interfere',
-    polarization: 'move · rotate axis   |   hold + drag · change ellipticity',
-    nonlinear: 'move · pump   |   hold · build intensity   |   release · convert',
+    field: 'Move across the background to bend the light. Click or tap to send out a ripple, or hold to make waves overlap.',
+    polarization: 'Move around the center to turn the polarization. Press and drag to change the shape of the ellipses.',
+    nonlinear: 'Press and hold on the background until a second color appears. Release to send out a pulse.',
   };
 
   return (
     <>
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-auto" />
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-1 p-1.5 rounded-full bg-slate-950/45 border border-white/10 backdrop-blur-md">
+      <div role="group" aria-label="Light modes" className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-1 p-1.5 rounded-full bg-slate-950/45 border border-white/10 backdrop-blur-md">
         {(['field', 'polarization', 'nonlinear'] as Mode[]).map((item) => (
           <button
             key={item}
+            type="button"
+            aria-pressed={mode === item}
+            aria-describedby="hero-play-hint"
             onClick={() => setMode(item)}
             className={`px-3 py-2 rounded-full text-[10px] uppercase tracking-[0.12em] font-bold transition-all ${
               mode === item ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'
@@ -344,8 +347,9 @@ export const OpticsHeroCanvas = () => {
           </button>
         ))}
       </div>
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 text-[9px] md:text-[10px] uppercase tracking-[0.12em] text-slate-400 bg-slate-950/30 border border-white/5 rounded-full px-3 py-2 backdrop-blur-md whitespace-nowrap pointer-events-none">
-        {hints[mode]}
+      <div className="pointer-events-none absolute bottom-[4.75rem] left-1/2 z-20 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 rounded-xl border border-white/15 bg-slate-950/75 px-3 py-2 text-center text-xs leading-relaxed text-slate-100 backdrop-blur-md sm:text-sm">
+        <span className="font-semibold text-white">Play with the light:</span>{' '}
+        <span id="hero-play-hint" role="status">{hints[mode]}</span>
       </div>
     </>
   );

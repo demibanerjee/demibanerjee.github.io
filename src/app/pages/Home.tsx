@@ -81,7 +81,7 @@ export const Home = () => {
         <OpticsHeroCanvas />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,6,23,.72)_0%,rgba(2,6,23,.3)_62%,transparent_100%)] pointer-events-none" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-4 px-5 pt-9 pb-32 text-center pointer-events-none sm:px-8 md:gap-5 md:pt-12">
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-4 px-5 pt-9 pb-40 text-center pointer-events-none sm:px-8 md:gap-5 md:pt-12">
           <Portrait />
           <div>
           <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center">
