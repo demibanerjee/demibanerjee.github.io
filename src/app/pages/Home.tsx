@@ -65,7 +65,7 @@ export const Home = () => {
             width="640"
             height="853"
             fetchPriority="high"
-            className="size-32 shrink-0 rounded-full border-2 border-white/60 object-cover object-[center_42%] shadow-lg ring-4 ring-white/10 sm:size-36 md:size-40"
+            className="size-36 shrink-0 rounded-full border-2 border-white/60 object-cover object-top shadow-lg ring-4 ring-white/10 sm:size-44 md:size-48"
           />
           <div>
           <motion.div initial={{ opacity: 0, scale: .92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} className="flex justify-center">
@@ -131,7 +131,15 @@ export const Home = () => {
       </section>
 
       <section id="about" aria-labelledby="about-heading" className="scroll-mt-20 border-t border-slate-200 bg-white py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 sm:px-8 md:flex-row md:gap-12 lg:gap-16">
+          <img
+            src={profileImg}
+            alt="Debasmita Banerjee"
+            width="640"
+            height="853"
+            loading="lazy"
+            className="size-56 shrink-0 rounded-full border-2 border-white object-cover object-top shadow-lg ring-4 ring-slate-200/70 sm:size-64 lg:size-72"
+          />
           <div className="max-w-3xl">
             <div className="accent-text mb-3 text-xs font-extrabold uppercase tracking-[.16em]">A little about me</div>
             <h2 id="about-heading" className="mb-5 text-4xl font-black tracking-tight text-slate-900 md:text-5xl">Physicist. Artist. Lifelong learner.</h2>
